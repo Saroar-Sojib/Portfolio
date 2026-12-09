@@ -5,12 +5,6 @@
 (function () {
     'use strict';
 
-    /* ----------- LOADER ----------- */
-    window.addEventListener('load', () => {
-        const loader = document.getElementById('loader');
-        setTimeout(() => loader.classList.add('hidden'), 600);
-    });
-
     /* ----------- THEME TOGGLE ----------- */
     const themeToggle = document.getElementById('themeToggle');
     const root = document.documentElement;
@@ -75,24 +69,10 @@
         });
     });
 
-    /* ----------- EXPERIENCE TABS ----------- */
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-
-    tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const idx = btn.dataset.tab;
-            tabButtons.forEach(b => b.classList.remove('active'));
-            tabPanels.forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelector(`.tab-panel[data-panel="${idx}"]`).classList.add('active');
-        });
-    });
-
     /* ----------- REVEAL ON SCROLL ----------- */
     const sections = document.querySelectorAll('.section');
     sections.forEach(section => {
-        const children = section.querySelectorAll('.section-title, .about-grid, .tabs, .skills-grid, .projects-grid, .other-projects, .stats-grid, .extra-achievements, .contact-overline, .contact-title, .contact-description, .btn-lg, .subsection-title');
+        const children = section.querySelectorAll('.section-head, .about-grid, .timeline, .skills-grid, .projects-grid, .other-projects, .stats-grid, .extra-achievements, .eyebrow, .contact-title, .contact-description, .contact-actions, .subsection-title');
         children.forEach(child => child.classList.add('reveal'));
     });
 
@@ -169,15 +149,15 @@
     /* ----------- CONSOLE EASTER EGG ----------- */
     console.log(
         '%cHey there, fellow developer! 👋',
-        'color: #64ffda; font-size: 20px; font-weight: bold; font-family: monospace;'
+        'color: #38bdf8; font-size: 20px; font-weight: bold; font-family: monospace;'
     );
     console.log(
         '%cInterested in the code? Check out the source on GitHub.',
-        'color: #8892b0; font-size: 14px; font-family: monospace;'
+        'color: #97a3b6; font-size: 14px; font-family: monospace;'
     );
     console.log(
         '%c→ https://github.com/Saroar-Sojib',
-        'color: #64ffda; font-size: 14px; font-family: monospace;'
+        'color: #38bdf8; font-size: 14px; font-family: monospace;'
     );
 
 })();
